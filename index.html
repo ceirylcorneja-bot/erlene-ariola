@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Unscramble Valentine Words</title>
+<style>
+    body {
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+        color: white;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        padding: 30px;
+        font-size: 2.5rem;
+        text-shadow: 0 0 10px #ff1493;
+    }
+    .game-box {
+        background: rgba(255,255,255,0.2);
+        padding: 30px;
+        margin: 20px auto;
+        width: 350px;
+        border-radius: 20px;
+        box-shadow: 0 0 15px #ff69b4;
+    }
+    p {
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+    }
+    input {
+        padding: 10px;
+        margin: 15px 0;
+        border-radius: 15px;
+        border: none;
+        font-size: 16px;
+        text-align: center;
+    }
+    button {
+        padding: 10px 25px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 20px;
+        background: #ff1493;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+    button:hover {
+        background: #ff69b4;
+    }
+    #feedback {
+        margin-top: 20px;
+        font-size: 20px;
+        min-height: 24px;
+        text-shadow: 0 0 5px #ff1493;
+    }
+    #score {
+        margin-top: 15px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<h1>💖 Unscramble  Words 💖</h1>
+
+<div class="game-box">
+    <p id="scrambleWord">WORD</p>
+    <input type="text" id="guessInput" placeholder="Type your guess">
+    <br>
+    <button onclick="checkWord()">Check</button>
+    <div id="feedback"></div>
+    <div id="score">Score: 0</div>
+    <button onclick="nextWord()">Next Word</button>
+</div>
+
+<script>
+// Valentine-themed words
+const words = ["VALENTINE","HEART","LOVE","ROSE","CUPID","CHOCOLATE","KISS","HUG","FLOWER","ROMANCE","BROKEN","BASTED","SWEET","SOULMATE","ADORE","CHERISH","BELOVED","DEVOTION","ARROW","BOUQUET","FOREVER","ENDLESS","PASSION","DESIRE","EMBRACE","PROMISE","WHISPER","ENCHANT"];
+let currentWord = "";
+let score = 0;
+
+// Shuffle letters of a word
+function shuffleWord(word) {
+    return word.split('').sort(() => 0.5 - Math.random()).join('');
+}
+
+// Pick a random word and show scrambled
+function nextWord() {
+    currentWord = words[Math.floor(Math.random() * words.length)];
+    document.getElementById("scrambleWord").innerText = shuffleWord(currentWord);
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("guessInput").value = "";
+}
+nextWord();
+
+// Check the user's guess
+function checkWord() {
+    const guess = document.getElementById("guessInput").value.trim().toUpperCase();
+    if (!guess) return;
+    if (guess === currentWord) {
+        document.getElementById("feedback").innerText = "💖 Correct! 💖";
+        score += 1;
+    } else {
+        document.getElementById("feedback").innerText = "❌ Try Again!";
+    }
+    document.getElementById("score").innerText = "Score: " + score;
+}
+</script>
+
+</body>
+</html>
